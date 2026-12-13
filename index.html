@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>圣诞树 · 3D 手势</title>
+<link rel="icon" href="data:,">
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; overflow:hidden; background:#040818; color:white; font:14px system-ui,"Microsoft YaHei",sans-serif }
+  canvas { width:100%; height:100vh; height:100dvh; display:block; cursor:grab; touch-action:none }
+  canvas:active { cursor:grabbing }
+  nav, aside { position:fixed; top:max(18px,env(safe-area-inset-top)); right:20px }
+  nav { display:flex; gap:9px }
+  button { display:flex; gap:8px; align-items:center; justify-content:center; padding:0; border-radius:24px;
+    border:1px solid #bddbff47; height:42px; width:42px; color:#eef9ff; font:inherit; cursor:pointer;
+    background:#06152c91; backdrop-filter:blur(10px); box-shadow:0 2px 12px #0002; transition:background .2s }
+  button:hover { background:#26486be0 }
+  button:focus-visible { outline:2px solid white; outline-offset:3px }
+  button[aria-pressed=true] { background:#195451e8; border-color:#91f6da }
+  button img { width:19px; height:19px; filter:invert(1) }
+  #gesture { width:122px }
+  aside { left:20px; right:auto; pointer-events:none; max-width:44vw }
+  video { display:block; width:134px; border-radius:8px; transform:scaleX(-1); border:1px solid #c2e4ff66; margin-bottom:6px }
+  video[hidden] { display:none }
+  output { font-size:13px; text-shadow:0 1px 4px #01060b }
+  @media(max-width:660px) {
+    nav { right:12px; gap:6px }
+    aside { left:12px; max-width:calc(100vw - 250px) }
+    video { width:min(98px,100%) }
+    output { font-size:12px }
+  }
+</style>
+<canvas aria-label="极光与冰面上的三维粒子圣诞树"></canvas>
+<aside><video muted playsinline autoplay hidden></video><output aria-live="polite"></output></aside>
+<nav aria-label="控制">
+  <button id="scatter" aria-label="散开星云" title="散开星云" aria-pressed="false"><img src="./orbit.svg" alt=""></button>
+  <button id="reset" aria-label="重置视角并聚合" title="重置视角并聚合"><img src="./rotate-ccw.svg" alt=""></button>
+  <button id="gesture" aria-pressed="false" title="开启手势 · 摄像头仅在本机处理"><img src="./hand.svg" alt=""><span>开启手势</span></button>
+</nav>
+<script type="module" src="./tree.js"></script>
+</html>
